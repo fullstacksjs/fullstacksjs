@@ -4,7 +4,7 @@ import { comparePaths } from '@fullstacksjs/toolbox';
 import { useTranslations } from 'next-intl';
 
 import { TextBadge } from '@/components/TextBadge';
-import { Link, usePathname } from '@/i18n/routing';
+import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/utils/cn';
 
 interface Props {

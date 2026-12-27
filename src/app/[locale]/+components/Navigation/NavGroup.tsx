@@ -4,7 +4,7 @@ import { comparePaths, isNullOrEmptyArray } from '@fullstacksjs/toolbox';
 
 import { CircleBadge } from '@/components/CircleBadge';
 import ChevronDownIcon from '@/components/Icons/ChevronDown.svg';
-import { Link, usePathname } from '@/i18n/routing';
+import { Link, usePathname } from '@/i18n/navigation';
 import { cn } from '@/utils/cn';
 
 import type { Nav } from './Navs';

@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 
 import { Rajdhani } from 'next/font/google';
 
+import '../../globals.css';
+
 import { icons, keywords } from '@/components/SEO/meta';
 
 const rajdhani = Rajdhani({

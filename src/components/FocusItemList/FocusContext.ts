@@ -7,7 +7,7 @@ import {
   type TransitionStartFunction,
 } from 'react';
 
-import { usePathname, useRouter } from '@/i18n/routing';
+import { usePathname, useRouter } from '@/i18n/navigation';
 
 export const FocusContext = createContext<{
   focused: string | null;

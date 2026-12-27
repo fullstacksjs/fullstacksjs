@@ -4,7 +4,7 @@ import { SRCImage } from 'react-datocms';
 import type { FullstacksJSEvent } from '@/data-layer/datocms/Event';
 
 import { Skeleton } from '@/components/Skeleton';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 
 import { EventCardTitle } from './EventCardTitle';
 import { LecturerStack } from './LecturerStack';
