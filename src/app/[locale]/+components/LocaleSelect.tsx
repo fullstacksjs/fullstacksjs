@@ -3,7 +3,7 @@
 import type { Locale } from '@/i18n/locales';
 
 import { Button } from '@/components/Button';
-import { Link, usePathname } from '@/i18n/routing';
+import { Link, usePathname } from '@/i18n/navigation';
 
 import GlobeIcon from './Globe.svg';
 

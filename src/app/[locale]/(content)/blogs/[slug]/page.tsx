@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 
-import { setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { SRCImage, StructuredText } from 'react-datocms';
 
@@ -33,7 +32,6 @@ export async function generateMetadata({
 export default async function BlogPage({
   params,
 }: SafeLocale<PageProps<'/[locale]/blogs/[slug]'>>) {
-  setRequestLocale('fa');
   const { slug } = await params;
   const blog = await getBlog(slug);
 

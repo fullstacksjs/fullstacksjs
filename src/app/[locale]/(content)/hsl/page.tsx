@@ -1,6 +1,6 @@
 import { Provider } from 'jotai';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, setRequestLocale } from 'next-intl/server';
+import { getMessages } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { pick } from 'radash';
 
@@ -16,14 +16,10 @@ export const metadata = generatePageOG({
     'Test your sense of color against the clock. Find the tile with a different hue, saturation or lightness, and clear every board in 30 seconds!',
 });
 
-export default async function ColorPage({
-  params,
-}: SafeLocale<PageProps<'/[locale]/hsl'>>) {
+export default async function ColorPage() {
   const hsl = getServerFeature('hsl');
   if (!hsl) return notFound();
 
-  const { locale } = await params;
-  setRequestLocale(locale);
   const messages = await getMessages();
 
   return (

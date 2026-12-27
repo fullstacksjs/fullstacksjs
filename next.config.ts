@@ -7,6 +7,7 @@ const secondsInDay = 60 * 60 * 24;
 
 const nextConfig: NextConfig = {
   experimental: {
+    globalNotFound: true,
     turbopackFileSystemCacheForDev: true,
   },
   cacheComponents: true,

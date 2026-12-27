@@ -1,4 +1,4 @@
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 import { ErrorBoundary } from 'react-error-boundary';
 
@@ -15,8 +15,6 @@ export default async function Home({
   params,
 }: SafeLocale<PageProps<'/[locale]'>>) {
   const { locale } = await params;
-
-  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'main' });
 
   return (

@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 
 import { generatePageOG } from '@/components/SEO/meta';
 import { routing } from '@/i18n/routing';
@@ -91,7 +91,6 @@ export default async function ProjectsPage({
   params,
 }: SafeLocale<PageProps<'/[locale]/projects'>>) {
   const { locale } = await params;
-  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'projects' });
 
   return (

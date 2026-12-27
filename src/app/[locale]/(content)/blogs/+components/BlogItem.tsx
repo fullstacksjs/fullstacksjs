@@ -1,5 +1,5 @@
 import { Skeleton } from '@/components/Skeleton';
-import { Link } from '@/i18n/routing';
+import { Link } from '@/i18n/navigation';
 
 interface Props {
   slug: string;

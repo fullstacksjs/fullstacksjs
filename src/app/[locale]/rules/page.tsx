@@ -1,5 +1,5 @@
 import { NextIntlClientProvider } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { Suspense } from 'react';
 
 import { FocusProvider } from '@/components/FocusItemList/FocusProvider';
@@ -25,8 +25,6 @@ export default async function RulesPage({
   params,
 }: SafeLocale<PageProps<'/[locale]/rules'>>) {
   const { locale } = await params;
-
-  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'rules' });
 
   return (

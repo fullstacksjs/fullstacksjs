@@ -1,14 +1,17 @@
 import type { Metadata } from 'next';
 
+import '@/app/globals.css';
+
 import { SpeedInsights } from '@vercel/speed-insights/next';
-import { setRequestLocale } from 'next-intl/server';
 import { Rajdhani, Ubuntu_Mono, Vazirmatn } from 'next/font/google';
+import { Suspense } from 'react';
 
 import { JsonLd } from '@/components/SEO/JsonLd';
 import { generatePageOG, icons, keywords } from '@/components/SEO/meta';
 import { Separator } from '@/components/Separator';
 import { SupabaseProvider } from '@/data-layer/supabase/SupabaseProvider';
 import { getDirection } from '@/i18n/direction';
+import { routing } from '@/i18n/routing';
 import { JotaiProvider } from '@/store/JotaiProvider';
 import { cn } from '@/utils/cn';
 
@@ -45,6 +48,10 @@ export const metadata: Metadata = {
   authors: [{ name: 'ASafaeirad', url: 'https://github.com/ASafaeirad/' }],
 };
 
+export function generateStaticParams() {
+  return routing.locales.map((locale) => ({ locale }));
+}
+
 export default async function LocaleLayout({
   params,
   children,
@@ -52,7 +59,6 @@ export default async function LocaleLayout({
   const { locale } = await params;
 
   const direction = getDirection(locale);
-  setRequestLocale(locale);
 
   return (
     <html
@@ -73,7 +79,9 @@ export default async function LocaleLayout({
       >
         <JotaiProvider>
           <SupabaseProvider>
-            <Header />
+            <Suspense>
+              <Header />
+            </Suspense>
             <div className="py-20">{children}</div>
             <Separator />
             <Footer />

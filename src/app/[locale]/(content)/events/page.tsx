@@ -1,6 +1,6 @@
 import { isEmpty } from '@fullstacksjs/toolbox';
 import { NextIntlClientProvider } from 'next-intl';
-import { getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import { Separator } from 'radix-ui';
 
 import { generatePageOG } from '@/components/SEO/meta';
@@ -19,8 +19,6 @@ export default async function EventsPage({
   params,
 }: SafeLocale<PageProps<'/[locale]/events'>>) {
   const { locale } = await params;
-
-  setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: 'events' });
 
   const { upcoming, archived } = await getEvents();

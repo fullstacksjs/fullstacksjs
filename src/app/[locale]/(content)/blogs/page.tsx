@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 
 import { NextIntlClientProvider } from 'next-intl';
-import { setRequestLocale } from 'next-intl/server';
 
 import { generatePageOG } from '@/components/SEO/meta';
 import { getBlogs } from '@/data-layer/datocms/getBlogs';
@@ -16,7 +15,6 @@ export const metadata: Metadata = generatePageOG({
 });
 
 export default async function Blog() {
-  setRequestLocale('fa');
   const blogs = await getBlogs();
 
   return (
