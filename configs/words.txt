@@ -1,4 +1,3 @@
-autorun
 adventofcode
 ahooks
 Alireza
@@ -97,3 +96,5 @@ shortlog
 سندباکس
 خوام
 دوتا
+ODDSHADE
+خودِ

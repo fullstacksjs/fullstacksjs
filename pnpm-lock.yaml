@@ -229,9 +229,6 @@ importers:
       react-aria:
         specifier: 3.53.1
         version: 3.53.1(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react-canvas-confetti:
-        specifier: 2.0.7
-        version: 2.0.7(react@19.3.1)
       react-datocms:
         specifier: 8.1.2
         version: 8.1.2(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3185,9 +3182,6 @@ packages:
   '@total-typescript/ts-reset@0.6.1':
     resolution: {integrity: sha512-cka47fVSo6lfQDIATYqb/vO1nvFfbPw7uWLayIXIhGETj0wcOOlrlkobOMDNQOFr9QOafegUPq13V2+6vtD7yg==}
 
-  '@types/canvas-confetti@1.9.0':
-    resolution: {integrity: sha512-aBGj/dULrimR1XDZLtG9JwxX1b4HPRF6CX9Yfwh3NvstZEm1ZL7RBnel4keCPSqs1ANRu1u2Aoz9R+VmtjYuTg==}
-
   '@types/esrecurse@4.3.1':
     resolution: {integrity: sha512-xJBAbDifo5hpffDBuHl0Y8ywswbiAp/Wi7Y/GtAgSlZyIABppyurxVueOPE8LUQOxdlgi6Zqce7uoEpqNTeiUw==}
 
@@ -3424,9 +3418,6 @@ packages:
 
   caniuse-lite@1.0.30001806:
     resolution: {integrity: sha512-72Cuvd95zbSYPKq6Fhg8eDJRlzgWDf7/mtoZv6Qe/DYNCEBdNxoA3+rZAU2ZhGCpZlns3EssFavaZomckT5Uuw==}
-
-  canvas-confetti@1.9.4:
-    resolution: {integrity: sha512-yxQbJkAVrFXWNbTUjPqjF7G+g6pDotOUHGbkZq2NELZUMDpiJ85rIEazVb8GTaAptNW2miJAXbs1BtioA251Pw==}
 
   chalk-template@1.1.3:
     resolution: {integrity: sha512-KDt7oQ+LRF2VLFsTAZd76ZNCKQa8LuW7SZkNJMkriMzvlSNj6dI+S+f41mfK9oTtil49seHVyabtt1753sFL2w==}
@@ -4580,11 +4571,6 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
       react-dom: ^16.8.0 || ^17.0.0-rc.1 || ^18.0.0 || ^19.0.0-rc.1
-
-  react-canvas-confetti@2.0.7:
-    resolution: {integrity: sha512-DIj44O35TPAwJkUSIZqWdVsgAMHtVf8h7YNmnr3jF3bn5mG+d7Rh9gEcRmdJfYgRzh6K+MAGujwUoIqQyLnMJw==}
-    peerDependencies:
-      react: '*'
 
   react-datocms@8.1.2:
     resolution: {integrity: sha512-AYmOaNe3x0FlEBVMVojp5rtVLpcMbR40TRDmnMyyG+dRWjkm+XEV2YjyW44Ev/IZzfPzY3u1m3+hTyENUsUSxA==}
@@ -8123,8 +8109,6 @@ snapshots:
 
   '@total-typescript/ts-reset@0.6.1': {}
 
-  '@types/canvas-confetti@1.9.0': {}
-
   '@types/esrecurse@4.3.1': {}
 
   '@types/estree@1.0.9': {}
@@ -8350,8 +8334,6 @@ snapshots:
   camelcase@6.3.0: {}
 
   caniuse-lite@1.0.30001806: {}
-
-  canvas-confetti@1.9.4: {}
 
   chalk-template@1.1.3:
     dependencies:
@@ -9542,12 +9524,6 @@ snapshots:
       react-dom: 19.3.1(react@19.3.1)
       react-stately: 3.51.0(react@19.3.1)
       use-sync-external-store: 1.6.0(react@19.3.1)
-
-  react-canvas-confetti@2.0.7(react@19.3.1):
-    dependencies:
-      '@types/canvas-confetti': 1.9.0
-      canvas-confetti: 1.9.4
-      react: 19.3.1
 
   react-datocms@8.1.2(graphql@16.14.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
     dependencies:

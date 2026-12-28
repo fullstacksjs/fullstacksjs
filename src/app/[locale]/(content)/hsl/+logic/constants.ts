@@ -1,20 +1,29 @@
-export const COLOR = {
-  TOTAL_QUESTIONS: 20,
-  MAX_LIGHTNESS_DIFFERENCE: 15,
-  MIN_LIGHTNESS_DIFFERENCE: 3,
-  SATURATION: 70,
-  DEFAULT_BLOCK_COUNT: 12,
-  BASE_LIGHTNESS_RANGE: { min: 40, max: 60 },
-  HUE_RANGE: { min: 1, max: 360 },
+export const RUN_SECONDS = 30;
+
+export type Mode = 'professional' | 'sprint';
+
+/** Boards to clear in each mode. */
+export const BOARD_COUNTS: Record<Mode, number> = {
+  sprint: 10,
+  professional: 20,
+};
+
+export const modes = Object.keys(BOARD_COUNTS) as Mode[];
+
+/** Tiles per board, growing as the run goes on. */
+export const BOARD_SIZES = [3, 6, 9, 12] as const;
+
+export const BASE_COLOR = {
+  HUE_SHIFT: { min: 55, max: 150 },
+  SATURATION: { min: 52, max: 80 },
+  LIGHTNESS: { min: 44, max: 60 },
 } as const;
 
-export const BLOCK_RANGES = [
-  { max: 20, count: 3 },
-  { max: 30, count: 4 },
-  { max: 40, count: 5 },
-  { max: 50, count: 6 },
-  { max: 70, count: 7 },
-  { max: 80, count: 8 },
-  { max: 90, count: 9 },
-  { max: 100, count: 12 },
-] as const;
+/** How far the odd tile is from the others on the first and last board. */
+export const ODD_STEP = {
+  hue: { first: 34, last: 12 },
+  saturation: { first: 36, last: 16 },
+  lightness: { first: 15, last: 5 },
+} as const;
+
+export const MAX_SATURATION = 95;
