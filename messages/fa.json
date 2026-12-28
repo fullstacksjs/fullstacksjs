@@ -278,16 +278,27 @@
     "title": "پروژه‌ها"
   },
   "hsl": {
-    "title": "بازی‌ رنگ HSL",
-    "desc": "بلوک با سایه یا روشنایی متفاوت را پیدا کن.",
-    "congratulations": "🎉 آفرین! شما برنده شدید!",
-    "finalScore": "امتیاز‌ نهایی:",
-    "highestScore": "بیشترین‌ امتیاز:",
-    "gameOver": "😵 وای نه! بازی تمام شد :(",
-    "lastScore": "آخرین‌ امتیاز:",
-    "currentScore": "امتیاز‌‌ فعلی:",
-    "tryAgain": "تلاش‌ دوباره",
-    "reset": "شروع مجدد",
-    "shareOn": "اشتراک گزاری در"
+    "title": "رنگ ناجور",
+    "startRun": "شروع بازی",
+    "modes": {
+      "sprint": "سرعتی",
+      "professional": "حرفه‌ای"
+    },
+    "boards": "{count} صفحه",
+    "tiles": "کاشی‌های رنگی",
+    "tile": "کاشی {number}",
+    "missedTile": "کاشی {number}، اشتباه",
+    "progress": "{cleared} از {count} صفحه کامل شد",
+    "yourBest": "بهترین نتیجه‌ی شما {best}",
+    "secondsLeft": "{seconds} ثانیه مانده",
+    "outcome": {
+      "wrong": "بازی تمام شد!",
+      "timeout": "زمان تمام شد.",
+      "cleared": "پایان در {seconds} ثانیه"
+    },
+    "newBest": "رکورد جدید",
+    "playAgain": "بازی دوباره",
+    "changeMode": "تغییر حالت",
+    "share": "اشتراک‌گذاری"
   }
 }

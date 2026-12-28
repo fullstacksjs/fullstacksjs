@@ -1,45 +1,41 @@
-import { percent } from '@fullstacksjs/toolbox';
+import { useAtomValue } from 'jotai';
+import { useTranslations } from 'next-intl';
 
 import { Button } from '@/components/Button';
 import Telegram from '@/components/Icons/Telegram.svg';
+import { cn } from '@/utils/cn';
 
-interface TelegramShareButtonProps {
-  score: number;
-  total: number;
-  label: string;
-}
+import {
+  boardCountAtom,
+  clearedAtom,
+  elapsedAtom,
+  outcomeAtom,
+} from '../atoms';
 
-function getShareTextByProgress(score: number, total: number): string {
-  const progress = percent(score, total);
+const GAME_URL = 'https://fullstacksjs.com/en/hsl';
 
-  if (progress === 100) {
-    return `I got a perfect score of ${score}/${total} in the HSL Color Game! Can you do the same?`;
-  } else if (progress >= 75) {
-    return `I scored ${score}/${total} in the HSL Color Game! Amazing! Can you beat me?`;
-  } else if (progress >= 50) {
-    return `I scored ${score}/${total} in the HSL Color Game! Not bad — try to beat me!`;
-  } else if (progress >= 25) {
-    return `I scored ${score}/${total} in the HSL Color Game! Keep trying, you'll get better!`;
-  } else {
-    return `I only scored ${score}/${total} in the HSL Color Game... It's tougher than it looks!`;
-  }
-}
+export function TelegramShareButton({ className }: { className?: string }) {
+  const t = useTranslations('hsl');
+  const outcome = useAtomValue(outcomeAtom);
+  const cleared = useAtomValue(clearedAtom);
+  const count = useAtomValue(boardCountAtom);
+  const elapsed = useAtomValue(elapsedAtom);
 
-export function TelegramShareButton({
-  score,
-  total,
-  label,
-}: TelegramShareButtonProps) {
-  const shareText = getShareTextByProgress(score, total);
+  const result =
+    outcome === 'cleared'
+      ? `all ${count} boards in ${elapsed}s`
+      : `${cleared} of ${count} boards`;
+  const text = `I cleared ${result} in Odd Shade. Can you beat that?`;
+
   return (
-    <Button asChild size="md" type="button" variant="contained">
+    <Button asChild className={cn('gap-2', className)} variant="outline">
       <a
-        href={`https://t.me/share/url?url=${encodeURIComponent('https://fullstacksjs.com/en/hsl')}&text=${encodeURIComponent(shareText)}`}
+        href={`https://t.me/share/url?url=${encodeURIComponent(GAME_URL)}&text=${encodeURIComponent(text)}`}
         rel="noopener noreferrer"
         target="_blank"
       >
-        {label}
-        <Telegram className="size-10" />
+        <Telegram aria-hidden="true" className="size-[2.4rem]" />
+        {t('share')}
       </a>
     </Button>
   );
